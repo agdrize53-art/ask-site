@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bir Şans Daha...</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#020617;
+    position:relative;
+}
+
+/* YILDIZLAR */
+.stars{
+    position:absolute;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+}
+
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 3s infinite;
+}
+
+@keyframes twinkle{
+    0%{opacity:0.2;}
+    50%{opacity:1;}
+    100%{opacity:0.2;}
+}
+
+/* KART */
+.container{
+    position:relative;
+    z-index:2;
+    width:90%;
+    max-width:700px;
+    padding:45px 30px;
+    border-radius:30px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(15px);
+    text-align:center;
+    box-shadow:0 0 40px rgba(255,255,255,0.08);
+    animation:fadeIn 2s ease;
+}
+
+.heart{
+    font-size:70px;
+    animation:pulse 1.5s infinite;
+    margin-bottom:20px;
+}
+
+h1{
+    color:white;
+    font-size:2.8rem;
+    margin-bottom:20px;
+}
+
+p{
+    color:#e2e8f0;
+    font-size:1.1rem;
+    line-height:1.8;
+    margin-bottom:18px;
+}
+
+/* BUTON */
+.btn{
+    display:inline-block;
+    padding:15px 32px;
+    background:white;
+    color:#020617;
+    border-radius:999px;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.3s;
+    margin-top:15px;
+}
+
+.btn:hover{
+    transform:scale(1.08);
+}
+
+/* ANİMASYON */
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.15);}
+    100%{transform:scale(1);}
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* MOBİL */
+@media(max-width:600px){
+    h1{font-size:2rem;}
+    p{font-size:1rem;}
+    .heart{font-size:55px;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- YILDIZLAR -->
+<div class="stars" id="stars"></div>
+
+<!-- İÇERİK -->
+<div class="container">
+
+<div class="heart">❤</div>
+
+<h1>Beni Bir Kez Dinler misin?</h1>
+
+<p>
+Belki seni kırdım, belki üzdüm...  
+Ama seni kaybetmek istemiyorum.
+</p>
+
+<p>
+Hayat bazen insanları hatalarla sınar.  
+Benim tek isteğim bir şans daha.
+</p>
+
+<p>
+Çünkü bazı insanlar bir kez gelir...
+</p>
+
+<!-- BUTON -->
+<a class="btn"
+href="https://open.spotify.com/intl-tr/track/5qQUV7nH6koNlmnoxE115x?flow_ctx=efaa6223-85c5-482b-8306-cd158315f14e%3A1779037706&ubi=CAIQ87i2reMzGiQ3MWQxNmUyNi02M2NmLTQ3MDMtOGMxMi00MTM4NWI4NDAwNDdCAEokOTI3NWE1MWUtODMzMi00MDY0LTk0MTUtNThjNmRhMGRjMzZhUAA%3D&creation_point=https%3A%2F%2Fopen.spotify.com%2Fintl-tr%2Ftrack%2F5qQUV7nH6koNlmnoxE115x"
+target="_blank">
+Şarkıyı Dinle 🎵
+</a>
+
+</div>
+
+<script>
+
+/* YILDIZ OLUŞTURMA */
+const stars = document.getElementById("stars");
+
+for(let i=0;i<120;i++){
+
+    const star = document.createElement("div");
+    star.classList.add("star");
+
+    star.style.top = Math.random()*100 + "%";
+    star.style.left = Math.random()*100 + "%";
+    star.style.opacity = Math.random();
+    star.style.animationDuration = (Math.random()*3+2) + "s";
+
+    stars.appendChild(star);
+}
+
+</script>
+
+</body>
+</html>
